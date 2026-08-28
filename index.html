@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini IDS Dashboard · Network Threat Detection &amp; SOC Monitoring Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="grid-atmosphere"></div>
+
+<nav class="top-simple-nav">
+  <div class="brand-text" style="display:flex;align-items:center;gap:10px;">
+    <div class="brand-mark"><svg viewBox="0 0 16 16"><path fill="#fff" d="M8 1.5 2.5 3.6v3.7c0 3.4 2.2 6.1 5.5 7.2 3.3-1.1 5.5-3.8 5.5-7.2V3.6L8 1.5Z"/><path fill="#0a0e15" d="m7.1 8.7-1.5-1.5-1 1L7.1 10.7l4.3-4.3-1-1z"/></svg></div>
+    <strong style="font-family:var(--font-display); font-size:14px;">MINI IDS</strong>
+  </div>
+  <div class="links">
+    <a href="#problems">Problems Solved</a>
+    <a href="#detection">Detection</a>
+    <a href="#stack">Stack</a>
+    <a href="#summary">Summary</a>
+  </div>
+  <a class="btn btn-primary btn-sm" href="dashboard.html">Open Dashboard</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-scan"></div>
+  <div class="hero-eyebrow">Network Threat Detection &amp; SOC Monitoring Lab</div>
+  <h1>Mini IDS <span class="accent">Dashboard</span></h1>
+  <p class="hero-sub">An educational intrusion detection platform demonstrating signature-based detection, anomaly detection, risk scoring and SOC alert investigation.</p>
+  <p class="hero-desc">Organizations generate more network traffic than any analyst can review by hand. This project simulates how a Security Operations Center turns raw traffic into prioritized, investigable alerts — from packet capture through detection, risk scoring, triage and remediation.</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="dashboard.html">View Dashboard</a>
+    <a class="btn" href="architecture.html">View Architecture</a>
+    <a class="btn btn-ghost" href="https://github.com" target="_blank" rel="noopener">View GitHub</a>
+    <a class="btn btn-ghost" href="documentation.html">Project Documentation</a>
+  </div>
+
+  <div class="hero-terminal">
+    <div class="tline"><span class="t">[10:42:31]</span><span class="crit">CRITICAL</span>&nbsp;SQLi signature match — 192.168.1.45 → web-01</div>
+    <div class="tline"><span class="t">[10:41:12]</span><span class="high">HIGH</span>&nbsp;Port scan anomaly — 10.0.0.24 probed 5 ports</div>
+    <div class="tline"><span class="t">[10:39:51]</span><span class="high">HIGH</span>&nbsp;XSS payload detected — 172.16.0.14 → web-app-02</div>
+    <div class="tline"><span class="t">[10:35:21]</span>Directory traversal — resolved, no data exposed</div>
+    <div class="tline"><span class="t">›</span><span style="color:var(--signal-cyan)">_ monitoring 6 segments · DEMO / LAB DATA</span></div>
+  </div>
+</section>
+
+<!-- SECURITY PROBLEMS SOLVED -->
+<section class="landing-section" id="problems">
+  <div class="section-head">
+    <div class="section-eyebrow">The Problem</div>
+    <h2 class="section-title">Security Problems Solved</h2>
+    <p class="section-desc">Organizations continuously generate network traffic, but suspicious activity can be difficult to identify manually. The Mini IDS is built to surface eight specific classes of risk.</p>
+  </div>
+  <div class="grid grid-4">
+    <div class="problem-card"><div class="idx">01</div><h4>Unauthorized Activity</h4><p>Detects suspicious network behavior that may indicate unauthorized access to systems or data.</p></div>
+    <div class="problem-card"><div class="idx">02</div><h4>Port Scanning</h4><p>Flags repeated connection attempts across multiple ports, e.g. an attacker probing <code>22, 80, 443, 3306, 8080</code> in seconds.</p></div>
+    <div class="problem-card"><div class="idx">03</div><h4>SQL Injection</h4><p>Detects payload patterns like <code>' OR '1'='1</code>, <code>UNION SELECT</code> and <code>DROP TABLE</code> that attempt to manipulate a database through an application.</p></div>
+    <div class="problem-card"><div class="idx">04</div><h4>Cross-Site Scripting</h4><p>Detects suspicious scripts such as <code>&lt;script&gt;</code>, <code>onerror=</code> and <code>onload=</code> handlers embedded in user input.</p></div>
+    <div class="problem-card"><div class="idx">05</div><h4>Directory Traversal</h4><p>Detects suspicious paths like <code>../../</code> and <code>..%2F</code> used to reach files outside the intended directory.</p></div>
+    <div class="problem-card"><div class="idx">06</div><h4>Credential Exposure</h4><p>Flags traffic or events that may indicate credentials being transmitted or exposed insecurely.</p></div>
+    <div class="problem-card"><div class="idx">07</div><h4>Denial-of-Service</h4><p>Detects abnormal traffic volume or repeated requests consistent with a DoS/DDoS-style attack.</p></div>
+    <div class="problem-card"><div class="idx">08</div><h4>Anomalous Behavior</h4><p>Identifies traffic patterns that deviate significantly from an asset's established baseline.</p></div>
+  </div>
+</section>
+
+<!-- DETECTION TYPES -->
+<section class="landing-section" id="detection">
+  <div class="section-head">
+    <div class="section-eyebrow">How It Works</div>
+    <h2 class="section-title">Two Detection Strategies, Working Together</h2>
+    <p class="section-desc">Neither approach alone is sufficient — the engine runs both in parallel over every event.</p>
+  </div>
+  <div class="grid grid-2">
+    <div class="panel" style="border-top:3px solid var(--signal-blue);">
+      <div class="panel-title" style="margin-bottom:10px;">Signature-Based Detection</div>
+      <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.7;">Matches network activity against known attack signatures — SQL injection, XSS, directory traversal, credential exposure. Precise and fast, but limited to attacks it already knows about.</p>
+    </div>
+    <div class="panel" style="border-top:3px solid var(--signal-cyan);">
+      <div class="panel-title" style="margin-bottom:10px;">Anomaly-Based Detection</div>
+      <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.7;">Identifies behavior that deviates from expected network activity — high request volume, port scanning, unusual traffic spikes, abnormal connection frequency.</p>
+    </div>
+  </div>
+  <div style="text-align:center; margin-top:24px;"><a class="btn" href="threats.html">Explore Detected Threats →</a></div>
+</section>
+
+<!-- STACK TEASER -->
+<section class="landing-section" id="stack">
+  <div class="section-head">
+    <div class="section-eyebrow">Built With</div>
+    <h2 class="section-title">Technology Stack</h2>
+    <p class="section-desc">A conventional, auditable stack — nothing exotic, chosen so the project is easy to read end to end.</p>
+  </div>
+  <div class="grid grid-6">
+    <div class="tech-card"><h4>HTML5 / CSS3 / JS</h4><p>Frontend</p></div>
+    <div class="tech-card"><h4>Node.js / Express</h4><p>Detection engine</p></div>
+    <div class="tech-card"><h4>MongoDB</h4><p>Event &amp; alert storage</p></div>
+    <div class="tech-card"><h4>PCAP</h4><p>Packet capture</p></div>
+    <div class="tech-card"><h4>Helmet / JWT</h4><p>API security</p></div>
+    <div class="tech-card"><h4>Git / npm</h4><p>Development</p></div>
+  </div>
+  <div style="text-align:center; margin-top:24px;"><a class="btn" href="documentation.html">Read Full Documentation →</a></div>
+</section>
+
+<!-- PROJECT SUMMARY -->
+<section class="landing-section" id="summary">
+  <div class="section-head">
+    <div class="section-eyebrow">The Story</div>
+    <h2 class="section-title">Project Summary</h2>
+  </div>
+  <div class="panel">
+    <div class="flow-chain">
+      <div class="flow-step"><h4>Security Problem</h4><p>Suspicious network activity occurs.</p></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><h4>Detection</h4><p>Signature or anomaly engine flags it.</p></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><h4>Investigation</h4><p>SOC analyst reviews the evidence.</p></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><h4>Response</h4><p>Monitor, block, isolate or escalate.</p></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><h4>Prevention</h4><p>Controls close the gap long-term.</p></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><h4>Business Impact</h4><p>Less downtime, disclosure and cost.</p></div>
+    </div>
+    <div style="text-align:center; margin-top:26px;"><span class="soc-badge">🛡 SOC Analyst Portfolio Project</span></div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <span>Mini IDS Dashboard — educational SOC monitoring lab. All traffic and alerts shown are simulated DEMO / LAB DATA.</span>
+  <span>Built with HTML5 · CSS3 · Vanilla JavaScript</span>
+</footer>
+
+</body>
+</html>
